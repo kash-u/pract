@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AJAX Example</title>
+
+<style>
+body{
+    text-align: center;
+    font-family: Arial;
+}
+
+button{
+    padding: 10px 20px;
+    font-size: 16px;
+}
+</style>
+
+<script>
+function loadData()
+{
+    var xhttp = new XMLHttpRequest();
+
+    xhttp.onreadystatechange = function()
+    {
+        if(this.readyState == 4 && this.status == 200)
+        {
+            document.getElementById("demo").innerHTML = this.responseText;
+        }
+    };
+
+    xhttp.open("GET","data.html",true);
+    xhttp.send();
+}
+</script>
+
+</head>
+
+<body>
+
+<h2>AJAX Simple Example</h2>
+
+<button onclick="loadData()">Click to Load Data</button>
+
+<div id="demo"></div>
+
+</body>
+</html>
